@@ -19,10 +19,15 @@ public class SpeakJobConfiguration {
   @FieldNameConstants.Exclude private final JobRepository jobRepository;
 
   private Step sayHello;
+  private Step sayQuote;
   private Step sayBye;
 
   @Bean
   Job speakJob() {
-    return new JobBuilder("speakJob", jobRepository).start(sayHello).next(sayBye).build();
+    return new JobBuilder("speakJob", jobRepository)
+        .start(sayHello)
+        .next(sayQuote)
+        .next(sayBye)
+        .build();
   }
 }
