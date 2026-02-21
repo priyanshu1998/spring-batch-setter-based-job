@@ -1,4 +1,4 @@
-rootProject.name = "suppliers-poc"
+rootProject.name = "spring-batch-setter-based-job-poc"
 
 pluginManagement {
     plugins {

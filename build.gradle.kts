@@ -7,7 +7,7 @@ plugins {
 
 group = "dev.priyanshu"
 version = "0.0.1-SNAPSHOT"
-description = "suppliers-poc"
+description = "spring-batch-setter-based-job-poc"
 
 java {
     toolchain {
