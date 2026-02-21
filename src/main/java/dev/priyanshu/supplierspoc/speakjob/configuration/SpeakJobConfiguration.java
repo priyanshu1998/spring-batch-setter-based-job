@@ -20,12 +20,14 @@ public class SpeakJobConfiguration {
 
   private Step sayHello;
   private Step sayQuote;
+  private Step sayWhoAmI;
   private Step sayBye;
 
   @Bean
   Job speakJob() {
     return new JobBuilder("speakJob", jobRepository)
         .start(sayHello)
+        .next(sayWhoAmI)
         .next(sayQuote)
         .next(sayBye)
         .build();

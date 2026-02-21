@@ -1,13 +1,18 @@
 package dev.priyanshu.supplierspoc.speakjob.configuration;
 
 import dev.priyanshu.supplierspoc.adapter.ZenQuotesAdapter;
+import dev.priyanshu.supplierspoc.core.DelegateCommandRunner;
 import dev.priyanshu.supplierspoc.tasklet.SayTasklet;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.builder.StepBuilder;
+import org.springframework.batch.core.step.tasklet.CommandRunner;
+import org.springframework.batch.core.step.tasklet.JvmCommandRunner;
 import org.springframework.batch.core.step.tasklet.MethodInvokingTaskletAdapter;
+import org.springframework.batch.core.step.tasklet.SystemCommandTasklet;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -24,6 +29,23 @@ public class SpeakStepConfiguration {
     var sayTasklet = new SayTasklet("Hello");
     return new StepBuilder(SpeakJobConfiguration.Steps.sayHello, jobRepository)
         .tasklet(sayTasklet, transactionManager)
+        .build();
+  }
+
+  private CommandRunner commandRunner() {
+    return new DelegateCommandRunner(new JvmCommandRunner());
+  }
+
+  @Bean
+  Step sayWhoAmI() {
+    var commandTasklet = new SystemCommandTasklet();
+    commandTasklet.setCommand("whoami");
+    commandTasklet.setCommandRunner(commandRunner());
+    commandTasklet.setWorkingDirectory(".");
+    commandTasklet.setTimeout(TimeUnit.MINUTES.toSeconds(1)); // 1 minute
+
+    return new StepBuilder(SpeakJobConfiguration.Steps.sayWhoAmI, jobRepository)
+        .tasklet(commandTasklet, transactionManager)
         .build();
   }
 
